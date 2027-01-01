@@ -46,3 +46,11 @@ jobs:
         run: npx wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      # Worker aparte que consulta Supabase cada día para que no se pause
+      # por inactividad (ver keepalive/LEEME.md). No toca el portal.
+      - name: Deploy del keep-alive de Supabase (Cron de Cloudflare)
+        working-directory: keepalive
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

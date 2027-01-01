@@ -1,0 +1,19 @@
+// Worker aparte que mantiene despierto el proyecto de Supabase.
+// No toca el portal (cursos-drcotonieto): es otro Worker, con su propio nombre.
+// Plan gratuito de Cloudflare: los Cron Triggers no cuestan nada.
+{
+  "name": "cursos-drcotonieto-keepalive",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-07",
+  "triggers": {
+    // Una vez al día a las 12:00 UTC (6:00 a.m. en CDMX).
+    // Supabase pausa tras 7 días sin actividad; un ping diario deja margen
+    // aunque fallen varios días seguidos.
+    "crons": ["0 12 * * *"]
+  },
+  "vars": {
+    "SUPABASE_URL": "https://ohhdnaewtjfqszxemrju.supabase.co"
+  }
+  // La clave publishable NO va aquí: se guarda como secreto del Worker
+  // con el nombre SUPABASE_ANON_KEY (ver keepalive/LEEME.md).
+}
